@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arithmetic Expression PDA Simulator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <header>
+            <h1>Arithmetic Expression Syntax Validator</h1>
+            <p>Pushdown Automata (PDA) Based Syntax Analysis</p>
+            <span>THEORY OF COMPUTATION | BCS503</span>
+        </header>
+
+        <section class="intro">
+            <h2>Project Overview</h2>
+            <p>
+                This application validates arithmetic expressions using
+                a grammar-driven Pushdown Automaton. It demonstrates
+                stack operations, grammar productions and input transitions.
+            </p>
+        </section>
+
+        <section class="formal">
+            <h2>1. Formal PDA Definition</h2>
+            <div class="formula">
+                M = (Q, Σ, Γ, δ, q0, Z0, F)
+            </div>
+
+            <div class="definition-grid">
+                <div><strong>Q:</strong> {q0, qf}</div>
+                <div><strong>Σ:</strong> {id, num, +, -, *, /, (, )}</div>
+                <div><strong>Γ:</strong> {Z0, E, E', T, T', F, terminals}</div>
+                <div><strong>q0:</strong> Initial State</div>
+                <div><strong>Z0:</strong> Initial Stack Symbol</div>
+                <div><strong>F:</strong> {qf}</div>
+            </div>
+        </section>
+
+        <section class="grammar">
+            <h2>2. Arithmetic Expression Grammar</h2>
+            <div class="grammar-list">
+                <p>E → T E'</p>
+                <p>E' → + T E' | - T E' | ε</p>
+                <p>T → F T'</p>
+                <p>T' → * F T' | / F T' | ε</p>
+                <p>F → ( E ) | id | num</p>
+            </div>
+        </section>
+
+        <section class="validator">
+            <h2>3. Expression Validation</h2>
+
+            <input
+                type="text"
+                id="expression"
+                placeholder="Enter expression, e.g. (a+b)*c"
+                autocomplete="off"
+            >
+
+            <button id="validateBtn">Run PDA Simulation</button>
+
+            <div id="result" class="result">
+                Awaiting Input...
+            </div>
+        </section>
+
+        <section class="simulation">
+            <h2>4. PDA Simulation</h2>
+
+            <div class="simulation-grid">
+                <div class="panel">
+                    <h3>Current Processing Steps</h3>
+                    <div id="processing">
+                        Enter an expression to begin.
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h3>Stack Status</h3>
+                    <div id="stack">Z0</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="transitions">
+            <h2>5. Transition Operations</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Operation</th>
+                        <th>Meaning</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Push</td>
+                        <td>Insert a symbol into the stack.</td>
+                    </tr>
+                    <tr>
+                        <td>Pop</td>
+                        <td>Remove a symbol from the stack.</td>
+                    </tr>
+                    <tr>
+                        <td>Match</td>
+                        <td>Match an input terminal.</td>
+                    </tr>
+                    <tr>
+                        <td>ε-transition</td>
+                        <td>Apply a grammar production without consuming input.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="examples">
+            <h2>6. Test Expressions</h2>
+
+            <div class="example-list">
+                <button class="example" data-expression="a+b">a+b</button>
+                <button class="example" data-expression="(a+b)*c">(a+b)*c</button>
+                <button class="example" data-expression="a+*b">a+*b</button>
+                <button class="example" data-expression="(a+b">(a+b</button>
+                <button class="example" data-expression="a+b)">a+b)</button>
+            </div>
+        </section>
+
+        <footer>
+            <p>Theory of Computation | BCS503</p>
+            <p>Arithmetic Expression Syntax Validator Using PDA</p>
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
